@@ -1,0 +1,15 @@
+# Flutter generate file
+[
+  {
+    "name": "app_colors",
+    "path": "lib/core/theme/app_colors.dart"
+  },
+  {
+    "name": "app_theme",
+    "path": "lib/core/theme/app_theme.dart"
+  },
+  {
+    "name": "models",
+    "path": "lib/data/models/models.dart"
+  }
+]

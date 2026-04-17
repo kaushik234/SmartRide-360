@@ -1,0 +1,36 @@
+# Flutter
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+*.lock
+
+# Packages
+packages
+.packages
+.pub/
+pubspec.lock
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.config.dart
+
+# OS
+Thumbs.db
+.DS_Store

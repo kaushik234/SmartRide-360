@@ -1,0 +1,17 @@
+.DS_Store
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.dart_tool/
+build/
+Flutter/Flutter.xcframework/
+Flutter/Flutter.podspec
+GeneratedPluginRegistrant.*
+Pods/
+Podfile.lock
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcworkspace
+xcuserdata/

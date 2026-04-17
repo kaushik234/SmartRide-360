@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder.Core.ColorSet" version="1.1">
+    <author>xcode</author>
+    <color name="AccentColor">
+        <color red="0.0" green="0.46666666666666667" blue="0.78431372549019607" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </color>
+</document>
