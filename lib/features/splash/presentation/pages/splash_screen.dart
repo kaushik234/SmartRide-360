@@ -76,6 +76,8 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        width: double.infinity,
+        height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -86,70 +88,74 @@ class _SplashScreenState extends State<SplashScreen>
             ],
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Logo with animation
-            ScaleTransition(
-              scale: _logoScale,
-              child: Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: AppColors.neonGradient,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.neonBlue.withOpacity(0.5),
-                      blurRadius: 30,
-                      spreadRadius: 5,
+        child: Center( // ✅ THIS FIXES MAIN ISSUE
+          child: Column(
+            mainAxisSize: MainAxisSize.min, // ✅ Prevent full height stretch
+            crossAxisAlignment: CrossAxisAlignment.center, // ✅ Horizontal center
+            children: [
+
+              /// ⚡ Logo
+              ScaleTransition(
+                scale: _logoScale,
+                child: Container(
+                  width: 120,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: AppColors.neonGradient,
                     ),
-                  ],
-                ),
-                child: Center(
-                  child: Text(
-                    '⚡',
-                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                          fontSize: 60,
-                        ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.neonBlue.withOpacity(0.5),
+                        blurRadius: 30,
+                        spreadRadius: 5,
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: Text(
+                      '⚡',
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayLarge
+                          ?.copyWith(fontSize: 60),
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 40),
 
-            // App Name
-            Text(
-              AppConstants.appName,
-              style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
+              const SizedBox(height: 40),
+
+              /// 🏷 App Name
+              Text(
+                AppConstants.appName,
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.2,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
 
-            // Animated Tagline
-            SlideTransition(
-              position: _taglineSlide,
-              child: FadeTransition(
-                opacity: _taglineOpacity,
-                child: Text(
-                  AppConstants.tagline,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColors.neonGreen,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.5,
-                      ),
-                  textAlign: TextAlign.center,
+              const SizedBox(height: 16),
+
+              /// ✨ Tagline
+              SlideTransition(
+                position: _taglineSlide,
+                child: FadeTransition(
+                  opacity: _taglineOpacity,
+                  child: Text(
+                    AppConstants.tagline,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.neonGreen,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

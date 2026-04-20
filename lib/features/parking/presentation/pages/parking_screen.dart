@@ -170,19 +170,17 @@ class _ParkingScreenState extends State<ParkingScreen> {
                                 children: [
                                   Expanded(
                                     child: _buildCoordinateInfo(
-                                      context,
+                                      context: context,
                                       label: 'Latitude',
-                                      value: _parkingMemory.latitude
-                                          .toStringAsFixed(6),
+                                      value: _parkingMemory.latitude.toStringAsFixed(6),
                                     ),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: _buildCoordinateInfo(
-                                      context,
+                                      context: context,
                                       label: 'Longitude',
-                                      value: _parkingMemory.longitude
-                                          .toStringAsFixed(6),
+                                      value: _parkingMemory.longitude.toStringAsFixed(6),
                                     ),
                                   ),
                                 ],

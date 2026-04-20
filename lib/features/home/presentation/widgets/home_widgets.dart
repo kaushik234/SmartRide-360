@@ -93,25 +93,39 @@ class _BikeStatusCardState extends State<BikeStatusCard>
           AnimatedBuilder(
             animation: _rotateAnimation,
             builder: (context, child) {
-              return Transform.rotate(
-                angle: _rotateAnimation.value / 3,
-                child: Container(
-                  width: double.infinity,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        AppColors.neonBlue.withOpacity(0.2),
-                        AppColors.neonGreen.withOpacity(0.2),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(12),
+              final value = _rotateAnimation.value;
+
+              return Container(
+                width: double.infinity,
+                height: 120,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  gradient: LinearGradient(
+                    colors: [
+                      AppColors.neonBlue.withOpacity(
+                        (0.1 + value * 0.15).clamp(0.0, 0.3),
+                      ),
+                      AppColors.neonGreen.withOpacity(
+                        (0.1 + value * 0.15).clamp(0.0, 0.3),
+                      ),
+                    ],
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.neonBlue.withOpacity(
+                        (0.3 + value * 0.15).clamp(0.0, 0.3),
+                      ),
+                      blurRadius: 20 + (value * 15),
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Transform.scale(
+                  scale: 0.95 + (value * 0.1),
                   child: Icon(
                     Icons.two_wheeler,
-                    size: 80,
+                    size: 70,
                     color: AppColors.neonBlue,
                   ),
                 ),
@@ -469,7 +483,7 @@ class RecentStatsWidget extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         GlassmorphicCard(
-          padding: const EdgeInsets.zero,
+          padding: const EdgeInsets.all(0),
           child: Column(
             children: [
               _buildStatRow(

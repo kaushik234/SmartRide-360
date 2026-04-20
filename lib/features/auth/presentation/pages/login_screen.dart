@@ -1,11 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:smartride_360/core/constants/app_constants.dart';
 import 'package:smartride_360/core/theme/app_colors.dart';
 import 'package:smartride_360/data/services/mock_api_service.dart';
-import 'package:smartride_360/features/home/presentation/pages/home_screen.dart';
 import 'package:smartride_360/shared/widgets/custom_widgets.dart';
 
-/// Login Screen with OTP authentication
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
 
@@ -17,12 +17,14 @@ class _LoginScreenState extends State<LoginScreen>
     with SingleTickerProviderStateMixin {
   final _phoneController = TextEditingController();
   final _otpController = TextEditingController();
+
   late AnimationController _animationController;
   late Animation<Offset> _slideAnimation;
 
   bool _showOtpField = false;
   bool _isLoading = false;
   int _otpResendTimer = 0;
+
   late MockApiService _apiService;
 
   @override
@@ -38,11 +40,15 @@ class _LoginScreenState extends State<LoginScreen>
       vsync: this,
     );
 
-    _slideAnimation = Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
-        .animate(CurvedAnimation(
-          parent: _animationController,
-          curve: Curves.easeOut,
-        ));
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(1, 0),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: Curves.easeOut,
+      ),
+    );
   }
 
   void _requestOTP() async {
@@ -56,32 +62,26 @@ class _LoginScreenState extends State<LoginScreen>
     setState(() => _isLoading = true);
 
     try {
-      final success =
-          await _apiService.requestOTP(_phoneController.text);
-      
+      final success = await _apiService.requestOTP(_phoneController.text);
+
       if (success && mounted) {
         setState(() {
           _showOtpField = true;
           _isLoading = false;
         });
+
         _animationController.forward();
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('OTP sent! (Demo: use 123456)'),
-            duration: Duration(seconds: 3),
           ),
         );
 
         _startResendTimer();
       }
     } catch (e) {
-      if (mounted) {
-        setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
+      setState(() => _isLoading = false);
     }
   }
 
@@ -102,26 +102,18 @@ class _LoginScreenState extends State<LoginScreen>
       );
 
       if (result['success'] && mounted) {
-        // Navigate to home screen
         Navigator.of(context).pushReplacementNamed('/home');
-      } else if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invalid OTP. Try 123456')),
-        );
+      } else {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      if (mounted) {
-        setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
+      setState(() => _isLoading = false);
     }
   }
 
   void _startResendTimer() {
     setState(() => _otpResendTimer = 60);
+
     Future.delayed(const Duration(seconds: 1), () {
       if (_otpResendTimer > 0 && mounted) {
         setState(() => _otpResendTimer--);
@@ -140,20 +132,25 @@ class _LoginScreenState extends State<LoginScreen>
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.darkBg,
-              AppColors.darkBg.withOpacity(0.95),
-            ],
+      resizeToAvoidBottomInset: false, // 🔥 KEY FIX
+      body: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                AppColors.darkBg,
+                AppColors.darkBg.withOpacity(0.95),
+              ],
+            ),
           ),
-        ),
-        child: SafeArea(
           child: SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
+            padding: EdgeInsets.only(bottom: bottomInset), // 🔥 KEY FIX
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Column(
@@ -161,23 +158,23 @@ class _LoginScreenState extends State<LoginScreen>
                 children: [
                   const SizedBox(height: 40),
 
-                  // Heading
                   Text(
                     'Welcome to\nSmartRide 360',
                     style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          height: 1.2,
-                        ),
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
+
                   const SizedBox(height: 12),
 
                   Text(
                     'Enter your phone number to get started',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
+
                   const SizedBox(height: 48),
 
-                  // Phone Input
+                  /// PHONE FIELD
                   GlassmorphicCard(
                     padding: EdgeInsets.zero,
                     showGradient: true,
@@ -186,24 +183,19 @@ class _LoginScreenState extends State<LoginScreen>
                       enabled: !_showOtpField,
                       keyboardType: TextInputType.phone,
                       style: const TextStyle(color: Colors.white),
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         hintText: '+91 98765 43210',
-                        prefixIcon: const Padding(
-                          padding: EdgeInsets.all(12),
-                          child: Icon(Icons.phone_android,
-                              color: AppColors.neonBlue),
-                        ),
+                        prefixIcon: Icon(Icons.phone_android,
+                            color: AppColors.neonBlue),
                         border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 16,
-                        ),
+                        contentPadding: EdgeInsets.all(16),
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 24),
 
-                  // OTP Field (animated)
+                  /// OTP FIELD
                   if (_showOtpField)
                     SlideTransition(
                       position: _slideAnimation,
@@ -216,63 +208,40 @@ class _LoginScreenState extends State<LoginScreen>
                               controller: _otpController,
                               keyboardType: TextInputType.number,
                               maxLength: AppConstants.otpLength,
+                              textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 18,
                                 letterSpacing: 8,
                               ),
-                              textAlign: TextAlign.center,
-                              decoration: InputDecoration(
+                              decoration: const InputDecoration(
                                 hintText: '••••••',
-                                hintStyle: const TextStyle(
-                                  color: AppColors.darkTextSecondary,
-                                  letterSpacing: 4,
-                                ),
-                                prefixIcon: const Padding(
-                                  padding: EdgeInsets.all(12),
-                                  child: Icon(Icons.vpn_key,
-                                      color: AppColors.neonBlue),
-                                ),
                                 border: InputBorder.none,
                                 counterText: '',
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 16,
-                                ),
+                                contentPadding: EdgeInsets.all(16),
                               ),
                             ),
                           ),
+
                           const SizedBox(height: 16),
 
-                          // Resend OTP Button
-                          if (_otpResendTimer > 0)
-                            Text(
-                              'Resend OTP in ${_otpResendTimer}s',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: AppColors.neonGreen),
-                            )
-                          else
-                            TextButton(
-                              onPressed: _requestOTP,
-                              child: Text(
-                                'Resend OTP',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      color: AppColors.neonBlue,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
-                            ),
+                          _otpResendTimer > 0
+                              ? Text(
+                            'Resend OTP in $_otpResendTimer s',
+                            style: const TextStyle(
+                                color: AppColors.neonGreen),
+                          )
+                              : TextButton(
+                            onPressed: _requestOTP,
+                            child: const Text('Resend OTP'),
+                          ),
+
                           const SizedBox(height: 24),
                         ],
                       ),
                     ),
 
-                  // Primary Button
+                  /// BUTTON
                   SizedBox(
                     width: double.infinity,
                     height: 54,
@@ -283,93 +252,31 @@ class _LoginScreenState extends State<LoginScreen>
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.neonBlue,
                         foregroundColor: AppColors.darkBg,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        elevation: 0,
                       ),
                       child: _isLoading
-                          ? const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(
-                                      AppColors.darkBg,
-                                    ),
-                              ),
-                            )
-                          : Text(
-                              _showOtpField ? 'Verify OTP' : 'Send OTP',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.darkBg,
-                                  ),
-                            ),
+                          ? const CircularProgressIndicator()
+                          : Text(_showOtpField
+                          ? 'Verify OTP'
+                          : 'Send OTP'),
                     ),
                   ),
+
                   const SizedBox(height: 24),
 
-                  // Back Button
                   if (_showOtpField)
                     Center(
                       child: TextButton(
                         onPressed: () {
                           setState(() {
                             _showOtpField = false;
-                            _otpController.clear();
                             _animationController.reverse();
                           });
                         },
-                        child: Text(
-                          'Change Phone Number',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: AppColors.neonGreen,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
+                        child: const Text('Change Phone Number'),
                       ),
                     ),
 
                   const SizedBox(height: 40),
-
-                  // Demo Info
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: AppColors.neonBlue.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: AppColors.neonBlue.withOpacity(0.3),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.info,
-                          color: AppColors.neonBlue,
-                          size: 16,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'Demo: Use any phone & OTP: 123456',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelSmall
-                                ?.copyWith(color: AppColors.neonBlue),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),

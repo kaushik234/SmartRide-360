@@ -5,7 +5,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.3.0 <4.0.0'
 
 dependencies:
   flutter:
@@ -16,55 +16,53 @@ dependencies:
   google_maps_flutter: ^2.5.0
   fl_chart: ^0.64.0
   shimmer: ^3.0.0
-  
+
   # State Management
   flutter_riverpod: ^2.4.0
   riverpod_annotation: ^2.1.0
-  
-  # Provider Alternative
   provider: ^6.0.0
-  
+
   # Networking
   dio: ^5.3.0
   web_socket_channel: ^2.4.0
-  
+
   # Local Storage
   hive: ^2.2.0
   hive_flutter: ^1.1.0
-  
+
   # Notifications
   flutter_local_notifications: ^14.0.0
-  
-  # Animation & Animation Utils
+
+  # Animations
   lottie: ^2.4.0
-  
+
   # Date & Time
   intl: ^0.18.0
-  
+
   # Location
-  location: ^4.4.0
+  location: ^5.0.3
   geolocator: ^9.0.0
-  
-  # Image Caching
+
+  # Images
   cached_network_image: ^3.3.0
-  
+
   # Logging
   logger: ^2.0.0
-  
+
   # Utils
   get_it: ^7.6.0
   freezed_annotation: ^2.4.0
   json_annotation: ^4.8.0
-  
-  # Permission Handling
-  permission_handler: ^11.4.0
+
+  # Permissions
+  permission_handler: ^11.3.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^3.0.0
-  
+
   # Code Generation
   build_runner: ^2.4.0
   freezed: ^2.4.0
@@ -72,15 +70,24 @@ dev_dependencies:
   hive_generator: ^2.0.0
   riverpod_generator: ^2.3.0
 
+  # App Icon Generator
+  flutter_launcher_icons: ^0.14.4
+
+# ✅ Launcher Icon Config
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/icon.png
+
 flutter:
   uses-material-design: true
-  
+
   assets:
     - assets/images/
     - assets/icons/
     - assets/animations/
     - assets/logos/
-  
+
   fonts:
     - family: Poppins
       fonts:

@@ -151,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: BikeStatusCard(bikeData: _bikeData),
             ),
-            const SizedBox(height: 24),
+            // const SizedBox(height: 24),
 
             // Quick Actions
             Padding(
